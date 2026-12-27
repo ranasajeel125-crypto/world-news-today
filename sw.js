@@ -1,6 +1,9 @@
-self.options = {
-    "domain": "5gvci.com",
-    "zoneId": 12119082
-}
-self.lary = ""
-importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
+// Push notifications removed 2026-12-27 on owner order (AdSense cleanup).
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.map((k) => caches.delete(k)));
+    await self.registration.unregister();
+  })());
+});
